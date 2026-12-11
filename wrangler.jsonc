@@ -12,6 +12,7 @@
     {
       "binding": "DB",
       "database_name": "yjp-diwali-rsvp",
+      "database_id": "ea4c25b9-0fa6-4e3e-9540-be76d024976c",
       "migrations_dir": "migrations"
     }
   ],

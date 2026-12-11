@@ -6,6 +6,8 @@ A small RSVP site for a fictional event, the **YJP Diwali Mixer, Chicago, Novemb
 - **Organizers** sign in with a password at `/organizer` to see every RSVP and a count per diet.
 - **CSV download** of the guest list from the organizer view.
 
+**Live:** https://yjp-diwali-rsvp.jkothari2001.workers.dev
+
 It runs on Cloudflare's free tier: one Worker serves the pages and a small JSON API, and a D1 (SQLite) database stores the RSVPs.
 
 ## Choices

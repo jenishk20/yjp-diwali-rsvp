@@ -57,12 +57,15 @@ npm run db:migrate:remote
 npx wrangler secret put ORGANIZER_PASSWORD
 ```
 
+The live demo is seeded with seven sample guests (all `@example.com`) so the organizer view has something in it: `npx wrangler d1 execute DB --remote --file seed/demo.sql`.
+
 ## Layout
 
 ```
 src/index.js        Worker: routes, auth, database queries, CSV
 src/lib.js          Pure helpers: validation, CSV, sessions (unit tested)
 migrations/         D1 schema
+seed/demo.sql       Sample guests for the demo
 public/             RSVP page, organizer page, CSS, security headers
 test/, scripts/     Unit tests and the end-to-end smoke test
 ```

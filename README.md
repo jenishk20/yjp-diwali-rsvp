@@ -19,6 +19,7 @@ It runs on Cloudflare's free tier: one Worker serves the pages and a small JSON 
 | Counts per diet at the top of the organizer view | Usually the first thing an organizer needs to tell the caterer. |
 | CSV sorted by name, times in Chicago time | Ready to print for door check-in. It has a UTF-8 BOM so Excel keeps names like "Zoë" intact. |
 | Password sign-in with a signed, HttpOnly cookie | The brief allowed a password. One shared secret is right for a few organizers, and nothing else to set up. |
+| Styled after YJP's website | Same electric royal blue, navy and periwinkle tints, Roboto, pill buttons, and blue-highlighted headings as yjp.jaina.org, with a gold diya for Diwali. It does not use the YJP logo, and the footer says it is not an official YJP page. |
 
 ## Security
 

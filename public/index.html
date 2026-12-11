@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RSVP · YJP Diwali Mixer · Chicago, November 6</title>
   <meta name="description" content="RSVP for the YJP Diwali Mixer in Chicago on November 6.">
-  <meta name="theme-color" content="#1a1033">
+  <meta name="theme-color" content="#eeeeff">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <script src="/rsvp.js" defer></script>
@@ -16,13 +16,19 @@
   <main class="wrap">
     <header class="hero">
       <svg class="diya" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <path d="M32 6c5 8 9 13 9 19a9 9 0 0 1-18 0c0-6 4-11 9-19z" fill="#ffb627"/>
-        <path d="M32 14c3 5 5 8 5 11.5a5 5 0 0 1-10 0C27 22 29 19 32 14z" fill="#fff1c1"/>
-        <path d="M6 38h52c0 11-11.6 20-26 20S6 49 6 38z" fill="#d9572b"/>
-        <path d="M6 38h52" stroke="#8c2f14" stroke-width="3" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="diya-bowl" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0.025" stop-color="#0000fe"/>
+            <stop offset="1" stop-color="#000098"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 6c5 8 9 13 9 19a9 9 0 0 1-18 0c0-6 4-11 9-19z" fill="#f6ac1f"/>
+        <path d="M32 14c3 5 5 8 5 11.5a5 5 0 0 1-10 0C27 22 29 19 32 14z" fill="#ffe7a8"/>
+        <path d="M6 38h52c0 11-11.6 20-26 20S6 49 6 38z" fill="url(#diya-bowl)"/>
+        <path d="M6 38h52" stroke="#000098" stroke-width="3" stroke-linecap="round"/>
       </svg>
       <p class="eyebrow">You're invited</p>
-      <h1>YJP Diwali Mixer</h1>
+      <h1>YJP <span>Diwali Mixer</span></h1>
       <p class="when">Chicago <span aria-hidden="true">·</span> November 6</p>
       <p class="lede">An evening of lights, sweets, and good company. Tell us you're coming and how you eat, so there's a full plate waiting for everyone.</p>
     </header>
@@ -78,7 +84,7 @@
 
       <div id="done" class="done" hidden tabindex="-1">
         <svg class="done-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <circle cx="24" cy="24" r="22" fill="#1e6b34"/>
+          <circle cx="24" cy="24" r="22" fill="#0000fe"/>
           <path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <h2 id="done-title">You're on the list</h2>
@@ -88,7 +94,7 @@
     </section>
 
     <footer class="site-footer">
-      <p>A demo RSVP page for a fictional event.</p>
+      <p>A demo RSVP page for a fictional event. Not an official YJP page.</p>
       <p><a href="/organizer">Organizer sign-in</a> <span aria-hidden="true">·</span> <a href="https://github.com/jenishk20/yjp-diwali-rsvp">View the code</a></p>
     </footer>
   </main>

@@ -1,20 +1,25 @@
+/* Palette and type follow YJP's website: electric royal blue on a light page,
+   navy for depth, periwinkle tints, Roboto, pill buttons, and headings with a
+   blue highlight and gradient underline. Gold is the Diwali accent (the diya). */
 :root {
-  --night: #1a1033;
-  --night-glow: #4a2470;
-  --marigold: #f5a524;
-  --marigold-soft: #ffd27a;
-  --saffron: #c2410c;
-  --saffron-dark: #9a3412;
-  --cream: #fff8ec;
+  --blue: #0000fe;
+  --blue-dark: #0000ae;
+  --navy: #000098;
+  --blue-200: #c0c0ff;
+  --blue-100: #d5d5ff;
+  --blue-50: #eeeeff;
+  --gold: #f6ac1f;
+  --page: #f8f8f8;
   --paper: #ffffff;
-  --ink: #2b1d14;
-  --muted: #6b5a4c;
-  --line: #e6d4bc;
-  --error: #b42318;
-  --focus: 0 0 0 3px rgba(245, 165, 36, 0.55);
-  --radius: 14px;
-  --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ink: #111111;
+  --text: #333333;
+  --muted: #666666;
+  --line: #e4e4ee;
+  --field: #c9c9d6;
+  --error: #c62828;
+  --focus: 0 0 0 3px rgba(0, 0, 254, 0.22);
+  --radius: 16px;
+  --sans: Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 *,
@@ -34,15 +39,13 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  font: 16px/1.55 var(--sans);
-  color: var(--ink);
-  background:
-    radial-gradient(1100px 520px at 50% -8%, var(--night-glow) 0%, rgba(74, 36, 112, 0) 70%),
-    var(--night);
+  font: 16px/1.6 var(--sans);
+  color: var(--text);
+  background: linear-gradient(180deg, var(--blue-50) 0, var(--page) 460px) no-repeat, var(--page);
 }
 
 a {
-  color: inherit;
+  color: var(--blue);
 }
 
 :focus-visible {
@@ -51,10 +54,10 @@ a {
   border-radius: 6px;
 }
 
-/* A string of festival lights across the top of the page. */
+/* A string of festival lights in YJP blue and Diwali gold. */
 .lights {
   position: relative;
-  height: 34px;
+  height: 30px;
   overflow: hidden;
 }
 
@@ -66,20 +69,21 @@ a {
 }
 
 .lights::before {
-  top: 9px;
+  top: 8px;
   height: 2px;
-  background: rgba(255, 210, 122, 0.25);
+  background: linear-gradient(90deg, var(--blue-200) 0.9%, var(--blue) 37.9%, var(--blue-dark) 54.4%, var(--blue-200) 100%);
+  opacity: 0.45;
 }
 
 .lights::after {
   background:
-    radial-gradient(circle at 22px 12px, var(--marigold-soft) 0 3.5px, rgba(255, 210, 122, 0.35) 5px, transparent 11px) 0 0 / 44px 34px repeat-x,
-    radial-gradient(circle at 22px 12px, #ff8a5c 0 3px, rgba(255, 138, 92, 0.3) 4.5px, transparent 10px) 22px 0 / 44px 34px repeat-x;
+    radial-gradient(circle at 22px 11px, var(--gold) 0 3.5px, rgba(246, 172, 31, 0.35) 5px, transparent 10px) 0 0 / 44px 30px repeat-x,
+    radial-gradient(circle at 22px 11px, var(--blue) 0 3px, rgba(0, 0, 254, 0.22) 4.5px, transparent 9px) 22px 0 / 44px 30px repeat-x;
   animation: twinkle 3.2s ease-in-out infinite alternate;
 }
 
 @keyframes twinkle {
-  from { opacity: 0.75; }
+  from { opacity: 0.7; }
   to { opacity: 1; }
 }
 
@@ -101,63 +105,81 @@ a {
 
 .hero {
   text-align: center;
-  color: var(--cream);
-  padding: 8px 0 28px;
+  padding: 4px 0 30px;
 }
 
 .diya {
-  width: 64px;
-  height: 64px;
-  filter: drop-shadow(0 0 14px rgba(255, 182, 39, 0.55));
+  width: 60px;
+  height: 60px;
+  filter: drop-shadow(0 0 12px rgba(246, 172, 31, 0.5));
 }
 
+/* Widely spaced capitals, like "PROFESSIONALS" under the YJP wordmark. */
 .eyebrow {
-  margin: 8px 0 4px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  margin: 10px 0 8px;
+  padding-left: 0.38em; /* balances the trailing letter-spacing when centered */
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.38em;
   text-transform: uppercase;
-  color: var(--marigold);
+  color: var(--muted);
 }
 
 h1,
 h2 {
-  font-family: var(--serif);
-  font-weight: 600;
+  font-family: var(--sans);
   line-height: 1.15;
   margin: 0;
+  color: var(--ink);
 }
 
 h1 {
-  font-size: clamp(2.1rem, 6vw, 3rem);
-  letter-spacing: -0.01em;
+  font-size: clamp(2.2rem, 6.5vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+h1 span {
+  color: var(--blue);
+}
+
+.hero h1::after {
+  content: "";
+  display: block;
+  width: 150px;
+  height: 3px;
+  margin: 18px auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--blue-200) 0.9%, var(--blue) 37.9%, var(--blue-dark) 54.4%, var(--blue-200) 100%);
 }
 
 h2 {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
+  font-weight: 800;
   margin-bottom: 18px;
 }
 
 .when {
-  margin: 8px 0 0;
+  margin: 14px 0 0;
   font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--marigold-soft);
+  font-weight: 700;
+  color: var(--navy);
 }
 
 .lede {
   max-width: 46ch;
-  margin: 14px auto 0;
-  color: rgba(255, 248, 236, 0.86);
+  margin: 12px auto 0;
+  color: var(--text);
 }
 
 /* --- Cards and forms ------------------------------------------------------- */
 
 .card {
-  background: var(--cream);
-  border-radius: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   padding: clamp(20px, 5vw, 32px);
-  box-shadow: 0 24px 60px rgba(8, 3, 20, 0.45), 0 0 0 1px rgba(255, 210, 122, 0.18);
+  box-shadow: 0 12px 32px rgba(0, 0, 152, 0.08);
 }
 
 .card.narrow {
@@ -175,7 +197,8 @@ h2 {
 label,
 legend {
   display: block;
-  font-weight: 650;
+  font-weight: 600;
+  color: var(--ink);
   margin-bottom: 6px;
   padding: 0;
 }
@@ -190,13 +213,13 @@ input[type="search"] {
   font-size: 1rem;
   color: var(--ink);
   background: var(--paper);
-  border: 1.5px solid #d4bc9c;
+  border: 1.5px solid var(--field);
   border-radius: 10px;
   padding: 11px 13px;
 }
 
 input:focus-visible {
-  border-color: var(--saffron);
+  border-color: var(--blue);
   border-radius: 10px;
 }
 
@@ -254,12 +277,12 @@ h2 + .hint {
 }
 
 .choice:hover {
-  border-color: #d4bc9c;
+  border-color: var(--blue-200);
 }
 
 .choice:has(input:checked) {
-  border-color: var(--saffron);
-  background: #fff1e0;
+  border-color: var(--blue);
+  background: var(--blue-50);
 }
 
 .choice:has(input:focus-visible) {
@@ -269,8 +292,8 @@ h2 + .hint {
 .choice input {
   width: 18px;
   height: 18px;
-  margin: 2px 0 0;
-  accent-color: var(--saffron);
+  margin: 3px 0 0;
+  accent-color: var(--blue);
   grid-row: span 2;
 }
 
@@ -280,6 +303,7 @@ h2 + .hint {
 
 .choice-name {
   font-weight: 700;
+  color: var(--ink);
 }
 
 .choice-hint {
@@ -303,13 +327,13 @@ h2 + .hint {
   justify-content: center;
   gap: 8px;
   min-height: 46px;
-  padding: 0 22px;
+  padding: 0 24px;
   font: inherit;
   font-weight: 700;
   color: #fff;
-  background: var(--saffron);
+  background: var(--blue);
   border: 0;
-  border-radius: 999px;
+  border-radius: 50px;
   cursor: pointer;
   text-decoration: none;
   transition: background-color 0.15s;
@@ -320,26 +344,26 @@ form .button[type="submit"] {
 }
 
 .button:hover {
-  background: var(--saffron-dark);
+  background: var(--blue-dark);
 }
 
 .button:focus-visible {
-  border-radius: 999px;
+  border-radius: 50px;
 }
 
 .button:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
   cursor: progress;
 }
 
 .button-quiet {
-  color: var(--saffron-dark);
-  background: transparent;
-  border: 1.5px solid var(--saffron);
+  color: var(--blue);
+  background: var(--paper);
+  border: 1.5px solid var(--blue);
 }
 
 .button-quiet:hover {
-  background: #fff1e0;
+  background: var(--blue-50);
 }
 
 .form-status {
@@ -383,15 +407,11 @@ form .button[type="submit"] {
   margin-top: 28px;
   text-align: center;
   font-size: 0.875rem;
-  color: rgba(255, 248, 236, 0.7);
+  color: var(--muted);
 }
 
 .site-footer p {
   margin: 4px 0;
-}
-
-.site-footer a {
-  color: var(--marigold-soft);
 }
 
 .sr-only {
@@ -412,7 +432,6 @@ form .button[type="submit"] {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  color: var(--cream);
   padding: 8px 0 24px;
 }
 
@@ -422,6 +441,7 @@ form .button[type="submit"] {
 
 .org-header .eyebrow {
   margin-top: 0;
+  padding-left: 0;
 }
 
 .org-actions {
@@ -431,17 +451,18 @@ form .button[type="submit"] {
 }
 
 .button-ghost {
-  color: var(--cream);
-  background: transparent;
-  border: 1.5px solid rgba(255, 248, 236, 0.45);
+  color: var(--blue);
+  background: var(--paper);
+  border: 1.5px solid var(--blue-200);
 }
 
 .button-ghost:hover {
-  background: rgba(255, 248, 236, 0.1);
+  background: var(--blue-50);
+  border-color: var(--blue);
 }
 
 .loading {
-  color: var(--cream);
+  color: var(--muted);
   text-align: center;
   padding: 40px 0;
 }
@@ -459,25 +480,26 @@ form .button[type="submit"] {
   display: flex;
   flex-direction: column;
   padding: 16px 18px;
-  background: var(--cream);
-  border-radius: var(--radius);
-  border-top: 5px solid var(--marigold);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue);
+  border-radius: 12px;
 }
 
-.stat-jain { border-top-color: #e07a1f; }
-.stat-vegetarian { border-top-color: #2f8f4e; }
-.stat-vegan { border-top-color: #1b8a7d; }
+.stat-jain { border-top-color: var(--gold); }
+.stat-vegetarian { border-top-color: #46be60; }
+.stat-vegan { border-top-color: #14a38b; }
 
 .stat-num {
-  font-family: var(--serif);
   font-size: 2.2rem;
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.1;
+  color: var(--ink);
 }
 
 .stat-label {
   font-size: 0.875rem;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--muted);
 }
 
@@ -508,7 +530,6 @@ form .button[type="submit"] {
 
 .small {
   margin-top: 12px;
-  color: rgba(255, 248, 236, 0.7);
 }
 
 .table-wrap {
@@ -530,12 +551,16 @@ td {
 }
 
 th {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
-  background: #fbefdc;
+  color: var(--navy);
+  background: var(--blue-50);
+}
+
+td {
+  color: var(--ink);
 }
 
 tbody tr:last-child td {
@@ -543,20 +568,20 @@ tbody tr:last-child td {
 }
 
 tbody tr:hover td {
-  background: #fff3e3;
+  background: #f6f6ff;
 }
 
 .pill {
   display: inline-block;
   padding: 2px 10px;
-  border-radius: 999px;
+  border-radius: 50px;
   font-size: 0.82rem;
   font-weight: 700;
 }
 
-.pill-jain { background: #ffe9cc; color: #7a3a00; }
-.pill-vegetarian { background: #dff3e3; color: #1d6232; }
-.pill-vegan { background: #d9f1ed; color: #0f5a52; }
+.pill-jain { background: #fff0d4; color: #7a4a00; }
+.pill-vegetarian { background: #e8f6eb; color: #1e6b34; }
+.pill-vegan { background: #dff5f1; color: #0d6b5c; }
 .pill-other { background: #eee; color: #333; }
 
 .empty {

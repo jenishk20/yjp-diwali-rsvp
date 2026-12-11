@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Organizer · YJP Diwali Mixer RSVPs</title>
+  <meta name="theme-color" content="#1a1033">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/organizer.js" defer></script>
+</head>
+<body class="organizer">
+  <div class="lights" aria-hidden="true"></div>
+
+  <main class="wrap wide">
+    <header class="org-header">
+      <div>
+        <p class="eyebrow">Organizer view</p>
+        <h1>YJP Diwali Mixer RSVPs</h1>
+        <p class="when">Chicago <span aria-hidden="true">·</span> November 6</p>
+      </div>
+      <div class="org-actions" id="org-actions" hidden>
+        <a class="button" href="/api/rsvps.csv">Download CSV</a>
+        <button type="button" class="button button-ghost" id="refresh">Refresh</button>
+        <button type="button" class="button button-ghost" id="signout">Sign out</button>
+      </div>
+    </header>
+
+    <p class="loading" id="loading" role="status">Loading…</p>
+
+    <section class="card narrow" id="signin" hidden aria-labelledby="signin-title">
+      <form id="signin-form" novalidate>
+        <h2 id="signin-title">Organizer sign-in</h2>
+        <p class="hint">Guest names, emails, and dietary needs are only shown to signed-in organizers.</p>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required aria-describedby="signin-status">
+        </div>
+        <button type="submit" class="button">Sign in</button>
+        <p class="form-status" id="signin-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden aria-label="RSVPs">
+      <ul class="stats">
+        <li class="stat"><span class="stat-num" id="count-total">0</span><span class="stat-label">Guests</span></li>
+        <li class="stat stat-jain"><span class="stat-num" id="count-jain">0</span><span class="stat-label">Jain</span></li>
+        <li class="stat stat-vegetarian"><span class="stat-num" id="count-vegetarian">0</span><span class="stat-label">Vegetarian</span></li>
+        <li class="stat stat-vegan"><span class="stat-num" id="count-vegan">0</span><span class="stat-label">Vegan</span></li>
+      </ul>
+
+      <div class="card table-card">
+        <div class="table-tools">
+          <label for="filter" class="sr-only">Search guests</label>
+          <input id="filter" type="search" placeholder="Search name or email" autocomplete="off">
+          <p class="muted" id="updated-at" aria-live="polite"></p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Dietary needs</th>
+                <th scope="col">RSVP'd (Chicago time)</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="empty" hidden></p>
+      </div>
+      <p class="muted small">The CSV is sorted by name for door check-in and opens cleanly in Excel and Google Sheets.</p>
+    </section>
+
+    <footer class="site-footer">
+      <p><a href="/">← Back to the RSVP page</a></p>
+    </footer>
+  </main>
+</body>
+</html>

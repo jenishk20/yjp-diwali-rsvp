@@ -1,0 +1,21 @@
+{
+  "name": "yjp-diwali-rsvp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RSVP page, organizer view and CSV export for a fictional YJP Diwali Mixer (Cloudflare Workers + D1).",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}
